@@ -32,3 +32,24 @@
 /* Original ELCZ open Bible banner artwork. */
 
 /* Build includes elcz-open-bible.jpg in Android assets. */
+
+/* Homepage spacing and always-visible search refinement */
+@media(max-width:600px){
+  .brand-hero{height:286px;padding:12px 4% 0}
+  .hero-brand-row{height:140px;gap:12px}
+  .church-mark{width:105px}
+  .hero-divider{height:108px}
+  .hero-wordmark h1{font-size:clamp(25px,7vw,38px);letter-spacing:-1.5px}
+  .hero-wordmark p{font-size:clamp(13px,3.8vw,19px);line-height:1.18}
+  .open-bible{height:160px;left:2%;right:2%}
+  .search-panel{padding:12px 16px 0}
+  .searchbar{height:46px;background:#fff;box-shadow:0 3px 10px #33233f0c}
+  .quick-grid{padding-top:14px}
+}
+@media(min-width:601px){
+  .brand-hero{height:420px;padding-top:22px}
+  .hero-brand-row{height:180px}
+  .open-bible{height:190px}
+  .search-panel{padding:14px 24px 0}
+  .quick-grid{padding-top:16px}
+}
