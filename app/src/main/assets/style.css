@@ -30,3 +30,5 @@
 @media(max-width:370px){.header-title{font-size:16px}.quick-grid{gap:8px;padding-left:10px;padding-right:10px}.quick-card{gap:5px;padding:9px 7px}.quick-icon{width:35px;font-size:32px}.quick-copy b{font-size:13px}.quick-copy small{font-size:9px}.quick-arrow{font-size:23px}}
 
 /* Original ELCZ open Bible banner artwork. */
+
+/* Build includes elcz-open-bible.jpg in Android assets. */
