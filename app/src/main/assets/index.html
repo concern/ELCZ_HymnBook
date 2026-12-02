@@ -1,10 +1,71 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#CF9FFF"><title>ELCZ Hymns</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="brand"><div class="cross">✝</div><div><div class="eyebrow">EVANGELICAL LUTHERAN CHURCH IN ZIMBABWE</div></div></div><button id="favToggle" class="iconbtn" aria-label="Favorites">♡</button></header>
-<main><section class="hero"><h1>Nziyo dzeELCZ</h1><p>Find a hymn and worship the Lord!</p><div class="stats"><span><b id="availableCount">0</b> hymns</span><span><b id="sectionCount">11</b> sections</span><span><b>Offline</b> access</span></div></section>
-<div class="searchbar"><span>⌕</span><input id="search" placeholder="Search hymn number, title or lyrics…" autocomplete="off"><button id="clearSearch">×</button></div>
-<div class="song-tabs" role="tablist" aria-label="Song lists"><button id="allSongsTab" class="song-tab active" role="tab" aria-selected="true">All Songs</button><button id="favouritesTab" class="song-tab" role="tab" aria-selected="false">Favourites <span id="favouriteCount">0</span></button></div>
-<div id="toolbar" class="toolbar"><div><b id="resultTitle">Browse hymns</b><small id="resultCount">Choose a section or search the book</small></div><button id="sectionsBtn" class="softbtn">Sections</button></div>
-<div id="sectionChips" class="chips"></div><div id="results" class="results"></div>
-<section id="reader" class="reader hidden"><div class="reader-top"><button id="backBtn" class="softbtn">← Back</button><div class="reader-actions"><button id="smaller" class="softbtn">A−</button><button id="larger" class="softbtn">A+</button><button id="saveFav" class="softbtn">♡ Save</button><button id="shareSong" class="softbtn">↗ Share</button></div></div><h2 class="reader-title" id="readerTitle"></h2><div class="page-label" id="pageLabel"></div><pre id="pageText"></pre><div class="reader-bottom"><button id="prevPage" class="softbtn">← Previous hymn</button><button id="nextPage" class="primarybtn">Next hymn →</button></div></section>
-</main><footer>ELCZ Hymn Book · Digital reading edition</footer><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#A96BDB"><title>Nziyo dzeELCZ</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <button id="menuBtn" class="header-icon" aria-label="Open menu">☰</button>
+  <div class="header-title">ELCZ Hymn Book</div>
+  <button id="searchToggle" class="header-icon" aria-label="Search hymns">⌕</button>
+  <button id="moreBtn" class="header-icon more-icon" aria-label="More options">⋮</button>
+</header>
+<main id="homeView" class="home-view">
+  <section class="brand-hero">
+    <div class="hero-brand-row">
+      <div class="church-mark" aria-hidden="true">
+        <svg viewBox="0 0 180 150" role="img">
+          <path d="M89 8v83M57 42h64" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M18 130 38 55l7 64 44 16 45-16 8-64 20 75-73 13z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M89 134V113M45 119q44-18 88 0" fill="none" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-wordmark"><h1>Nziyo dzeELCZ</h1><p>Evangelical Lutheran Church<br>in Zimbabwe</p></div>
+    </div>
+    <div class="open-bible" aria-hidden="true">
+      <svg viewBox="0 0 720 180" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#d9c4a7"/></linearGradient></defs>
+        <path d="M360 145C278 91 144 81 34 112L14 143c117-25 239-8 346 29z" fill="#694b43"/>
+        <path d="M360 145c82-54 216-64 326-33l20 31c-117-25-239-8-346 29z" fill="#694b43"/>
+        <path d="M360 139C276 91 151 82 43 111l17 27c103-23 210-10 300 22z" fill="url(#pages)" stroke="#b89d7c" stroke-width="2"/>
+        <path d="M360 139c84-48 209-57 317-28l-17 27c-103-23-210-10-300 22z" fill="url(#pages)" stroke="#b89d7c" stroke-width="2"/>
+        <path d="M360 139v37" stroke="#7f4aa5" stroke-width="9"/><path d="M360 176l-10-15h20z" fill="#7f4aa5"/>
+        <g stroke="#b8a995" stroke-width="1.5" opacity=".75"><path d="M76 118q125-28 245 16M82 126q120-25 239 15M90 134q115-22 231 14M390 134q116-36 235-14M390 141q119-34 227-13M390 148q116-30 218-12"/></g>
+        <path d="M360 139c-9-4-17-4-25 0M360 139c9-4 17-4 25 0" fill="none" stroke="#765c4a" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
+  <section id="searchPanel" class="search-panel hidden">
+    <div class="searchbar"><span>⌕</span><input id="search" placeholder="Search hymn number, title or lyrics…" autocomplete="off"><button id="clearSearch" aria-label="Clear search">×</button></div>
+  </section>
+  <section class="quick-grid" aria-label="Quick access">
+    <button id="quickAll" class="quick-card quick-primary"><span class="quick-icon">♧</span><span class="quick-copy"><b>All Hymns</b><small>Browse all <strong id="availableCount">0</strong> hymns</small></span><span class="quick-arrow">›</span></button>
+    <button id="quickSections" class="quick-card"><span class="quick-icon list-icon">☷</span><span class="quick-copy"><b>By Section</b><small>Explore by hymn section</small></span><span class="quick-arrow">›</span></button>
+    <button id="quickFavourites" class="quick-card"><span class="quick-icon heart-icon">♡</span><span class="quick-copy"><b>Favourites</b><small>Your saved hymns</small></span><span class="quick-arrow">›</span></button>
+    <button id="quickRecent" class="quick-card"><span class="quick-icon clock-icon">◷</span><span class="quick-copy"><b>Recent</b><small id="recentSubtitle">Continue reading</small></span><span class="quick-arrow">›</span></button>
+  </section>
+  <section class="sections-area">
+    <div class="section-heading"><h2>Hymn Sections</h2><button id="viewAllSections">View all <span>›</span></button></div>
+    <div id="homeSections" class="section-cards"></div>
+    <div id="sectionDots" class="section-dots"></div>
+  </section>
+  <section id="browseArea" class="browse-area hidden">
+    <div class="toolbar"><div><b id="resultTitle">All Hymns</b><small id="resultCount">Browse the hymn book</small></div><button id="sectionsBtn" class="softbtn">Sections</button></div>
+    <div id="sectionChips" class="chips"></div><div id="results" class="results"></div>
+  </section>
+</main>
+<section id="reader" class="reader hidden">
+  <div class="reader-top"><button id="backBtn" class="softbtn">← Back</button><div class="reader-actions"><button id="smaller" class="softbtn">A−</button><button id="larger" class="softbtn">A+</button><button id="saveFav" class="softbtn">♡ Save</button><button id="shareSong" class="softbtn">↗ Share</button></div></div>
+  <h2 class="reader-title" id="readerTitle"></h2><div class="page-label" id="pageLabel"></div><pre id="pageText"></pre>
+  <div class="reader-bottom"><button id="prevPage" class="softbtn">← Previous hymn</button><button id="nextPage" class="primarybtn">Next hymn →</button></div>
+</section>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button id="navHome" class="nav-item active"><span>⌂</span>Home</button>
+  <button id="navHymns" class="nav-item"><span>♧</span>Hymns</button>
+  <button id="navFavourites" class="nav-item"><span>♡</span>Favourites</button>
+  <button id="navSections" class="nav-item"><span>☷</span>Sections</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
