@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--brand:#CF9FFF;--brand-soft:#F3E8FF;--brand-deep:#70439A;--grey:#D3D3D3;--grey-soft:#F4F4F6;--ink:#352442;--muted:#756D7D;--line:#E8E3EC;--white:#fff;--shadow:0 8px 24px rgba(53,36,66,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:#F7F6F8;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#F7F6F8;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 header{background:var(--brand);color:var(--ink);padding:15px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(53,36,66,.12)}
 .brand{display:flex;gap:12px;align-items:center}.cross{font-size:29px;color:#fff;text-shadow:0 1px 2px #70439a55}.eyebrow{font-size:9px;letter-spacing:1px;opacity:.78;font-weight:700}h1{font-size:21px;margin:2px 0 0;font-weight:750}
 .iconbtn{background:#ffffff75;color:var(--ink);border:1px solid #ffffff80;border-radius:50%;width:40px;height:40px;font-size:25px}
@@ -17,6 +18,6 @@ header{background:var(--brand);color:var(--ink);padding:15px 18px;display:flex;a
 .empty{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px}
 .reader{margin:15px 16px 25px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .reader-top,.reader-bottom,.reader-actions{display:flex;align-items:center;justify-content:space-between;gap:7px}.reader-actions{justify-content:flex-end}.page-label{font-size:11px;color:var(--brand-deep);font-weight:700;background:var(--brand-soft);display:inline-block;padding:7px 10px;border-radius:20px;margin:18px 2px 12px}
-.reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.75;color:#302638;margin:0;padding:8px 2px 22px;max-height:none}
+.reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.75;color:#302638;margin:0;padding:8px 2px 22px;max-height:none}
 .reader-bottom{border-top:1px solid var(--line);padding-top:13px}.hidden{display:none!important}footer{text-align:center;padding:17px;color:#938A98;font-size:10px}
 .reader .softbtn{padding:9px 10px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--brand-deep);outline-offset:2px}
