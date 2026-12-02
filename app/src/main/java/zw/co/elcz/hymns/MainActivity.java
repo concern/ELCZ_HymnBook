@@ -1,6 +1,7 @@
 package zw.co.elcz.hymns;
 
 import android.app.Activity;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -30,15 +31,22 @@ public class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle b) {
         super.onCreate(b);
+
         WebView w = new WebView(this);
+        w.setBackgroundColor(Color.WHITE);
         w.setWebViewClient(new WebViewClient());
+
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
+
         w.addJavascriptInterface(new HymnDataBridge(), "AndroidHymns");
-        w.loadUrl("file:///android_asset/index.html");
         setContentView(w);
+
+        // Show the church emblem on white for three seconds before opening the hymn book.
+        w.loadUrl("file:///android_asset/splash.html");
+        w.postDelayed(() -> w.loadUrl("file:///android_asset/index.html"), 3000);
     }
 
     @Override
