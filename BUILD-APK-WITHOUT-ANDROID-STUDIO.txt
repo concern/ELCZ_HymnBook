@@ -1,0 +1,18 @@
+BUILD ELCZ HYMNS APK WITHOUT INSTALLING ANDROID STUDIO
+
+This project includes a GitHub Actions cloud build workflow.
+
+1. Sign in to GitHub or create a free account at https://github.com.
+2. Create a new repository (for example: elcz-hymns). Public or private is fine.
+3. On the new repository page choose Add file > Upload files.
+4. Extract this ZIP on your computer, open the ELCZ-Hymns folder, select all its contents (including the hidden .github folder), and upload them to the repository root. Commit the upload to the main branch.
+5. Open the repository's Actions tab. Select "Build ELCZ Hymns APK" and click "Run workflow" if it has not started automatically.
+6. Wait for the workflow to finish successfully. Open the completed run, find Artifacts, and download ELCZ-Hymns-debug-apk.
+7. Extract the downloaded artifact ZIP. It contains app-debug.apk.
+8. Transfer app-debug.apk to your Android phone, open it, and allow installation from that source if Android asks.
+
+Notes:
+- The cloud workflow compiles the APK; Android Studio is not required on your PC.
+- The APK is a debug-signed installable build for testing, not a Play Store release.
+- Keep the repository private if you do not want the source project publicly visible.
+- The hymn text is OCR-derived from the supplied PDF. Review any OCR errors before public distribution.
