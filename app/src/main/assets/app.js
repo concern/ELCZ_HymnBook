@@ -18,3 +18,24 @@ function openPage(pdfPage,hymn){currentPdfPage=pdfPage;currentHymn=hymn;$('reade
 function closeReader(){$('reader').classList.add('hidden');$('results').classList.remove('hidden');$('sectionChips').classList.remove('hidden');$('toolbar').classList.remove('hidden')}
 $('search').addEventListener('input',()=>{activeSection='All hymns';showFav=false;renderChips();render()});$('clearSearch').onclick=()=>{$('search').value='';render()};$('sectionsBtn').onclick=()=>{$('sectionChips').scrollIntoView({behavior:'smooth',block:'center'})};$('favToggle').onclick=()=>{activeSection='Favorites';showFav=true;renderChips();render();$('results').scrollIntoView({behavior:'smooth'})};$('backBtn').onclick=closeReader;$('smaller').onclick=()=>{$('pageText').style.fontSize=(fontSize=Math.max(13,fontSize-1))+'px'};$('larger').onclick=()=>{$('pageText').style.fontSize=(fontSize=Math.min(25,fontSize+1))+'px'};$('saveFav').onclick=()=>{let n=String(currentHymn);favorites.has(n)?favorites.delete(n):favorites.add(n);localStorage.setItem('elcz-favs',JSON.stringify([...favorites]));$('saveFav').textContent=favorites.has(n)?'♥ Saved':'♡ Save'};
 $('prevPage').onclick=()=>{let p=DB.pages.find(x=>x.pdfPage===currentPdfPage-1);if(p)openPage(p.pdfPage,currentHymn)};$('nextPage').onclick=()=>{let p=DB.pages.find(x=>x.pdfPage===currentPdfPage+1);if(p)openPage(p.pdfPage,currentHymn)};
+function openAdjacentHymn(direction){
+  const nextHymn=currentHymn+direction;
+  if(nextHymn<1||nextHymn>DB.totalHymns)return;
+  const nextPdfPage=DB.hymnPages[String(nextHymn)];
+  if(nextPdfPage==null)return;
+  openPage(nextPdfPage,nextHymn);
+}
+let swipeStartX=0,swipeStartY=0;
+$('pageText').addEventListener('touchstart',event=>{
+  if(event.touches.length!==1)return;
+  swipeStartX=event.touches[0].clientX;
+  swipeStartY=event.touches[0].clientY;
+},{passive:true});
+$('pageText').addEventListener('touchend',event=>{
+  if(event.changedTouches.length!==1)return;
+  const deltaX=event.changedTouches[0].clientX-swipeStartX;
+  const deltaY=event.changedTouches[0].clientY-swipeStartY;
+  if(Math.abs(deltaX)<60||Math.abs(deltaX)<Math.abs(deltaY)*1.3)return;
+  if(deltaX<0)openAdjacentHymn(1);
+  else openAdjacentHymn(-1);
+},{passive:true});
