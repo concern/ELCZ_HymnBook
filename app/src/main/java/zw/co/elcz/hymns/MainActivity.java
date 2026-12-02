@@ -1,3 +1,48 @@
 package zw.co.elcz.hymns;
-import android.app.Activity;import android.os.Bundle;import android.webkit.WebView;import android.webkit.WebSettings;import android.webkit.WebViewClient;
-public class MainActivity extends Activity { @Override public void onCreate(Bundle b){super.onCreate(b); WebView w=new WebView(this); w.setWebViewClient(new WebViewClient()); WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(true); w.loadUrl("file:///android_asset/index.html"); setContentView(w);} @Override public void onBackPressed(){super.onBackPressed();}}
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+import android.webkit.WebSettings;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+
+public class MainActivity extends Activity {
+    private class HymnDataBridge {
+        @JavascriptInterface
+        public String getHymnsJson() {
+            try (InputStream input = getAssets().open("hymns.json");
+                 ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                return output.toString(StandardCharsets.UTF_8.name());
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to read hymns.json", e);
+            }
+        }
+    }
+
+    @Override
+    public void onCreate(Bundle b) {
+        super.onCreate(b);
+        WebView w = new WebView(this);
+        w.setWebViewClient(new WebViewClient());
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(true);
+        w.addJavascriptInterface(new HymnDataBridge(), "AndroidHymns");
+        w.loadUrl("file:///android_asset/index.html");
+        setContentView(w);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+    }
+}
