@@ -1,6 +1,14 @@
 let DB,activeSection='All hymns',currentPdfPage=null,currentHymn=null,favorites=new Set(JSON.parse(localStorage.getItem('elcz-favs')||'[]')),fontSize=17,showFav=false;
 const $=id=>document.getElementById(id);const sectionFor=n=>DB.sections.find(s=>n>=s.from&&n<=s.to)?.name||'Hymns';
-DB=window.HYMNS_DATA;renderChips();render();
+try {
+  DB = JSON.parse(AndroidHymns.getHymnsJson());
+  renderChips();
+  render();
+} catch (error) {
+  console.error('Unable to load hymn data:', error);
+  document.getElementById('results').textContent =
+    'The hymn data could not be loaded. Please reinstall the app or check the hymn data file.';
+}
 function renderChips(){let host=$('sectionChips');host.innerHTML='';['All hymns',...DB.sections.map(s=>s.name),'Favorites'].forEach(name=>{let b=document.createElement('button');b.className='chip'+(name===activeSection?' active':'');b.textContent=name;b.onclick=()=>{activeSection=name;showFav=name==='Favorites';renderChips();render()};host.append(b)});}
 function render(){let q=$('search').value.trim().toLowerCase(),numbers=Array.from({length:294},(_,i)=>i+1);if(activeSection!=='All hymns'&&activeSection!=='Favorites'){let s=DB.sections.find(x=>x.name===activeSection);numbers=numbers.filter(n=>n>=s.from&&n<=s.to)}if(showFav)numbers=numbers.filter(n=>favorites.has(String(n)));if(q){if(/^\d+$/.test(q)){numbers=numbers.filter(n=>String(n).includes(q))}else{numbers=numbers.filter(n=>{let pg=DB.hymnPages[String(n)],p=DB.pages.find(x=>x.pdfPage===pg);return p&&p.text.toLowerCase().includes(q)})}}
 $('resultTitle').textContent=q?'Search results':(activeSection==='All hymns'?'All hymns':activeSection);$('resultCount').textContent=numbers.length+' hymns';let out=$('results');out.innerHTML='';if(!numbers.length){out.innerHTML='<div class="empty">No matching hymns found. Try another word or number.</div>';return}
