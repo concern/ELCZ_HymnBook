@@ -2,7 +2,7 @@ package zw.co.elcz.hymns;
 
 import android.app.Activity;
 import android.graphics.Color;
-import android.os.Bundle;
+import android.os.Bundle;\nimport android.content.Intent;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebSettings;
