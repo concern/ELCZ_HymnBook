@@ -2,7 +2,8 @@ package zw.co.elcz.hymns;
 
 import android.app.Activity;
 import android.graphics.Color;
-import android.os.Bundle;\nimport android.content.Intent;
+import android.os.Bundle;
+import android.content.Intent;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebSettings;
@@ -14,6 +15,15 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private class HymnDataBridge {
+        @JavascriptInterface
+        public void shareText(String title, String text) {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_SUBJECT, title);
+            send.putExtra(Intent.EXTRA_TEXT, text);
+            startActivity(Intent.createChooser(send, "Share hymn lyrics"));
+        }
+
         @JavascriptInterface
         public String getHymnsJson() {
             try (InputStream input = getAssets().open("hymns.json");
