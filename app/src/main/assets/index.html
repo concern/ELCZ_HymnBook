@@ -39,18 +39,28 @@
     <button id="quickFavourites" class="quick-card"><span class="quick-icon heart-icon">♡</span><span class="quick-copy"><b>Favourites</b><small>Your saved hymns</small></span><span class="quick-arrow">›</span></button>
     <button id="quickRecent" class="quick-card"><span class="quick-icon clock-icon">◷</span><span class="quick-copy"><b>Recent</b><small id="recentSubtitle">Continue reading</small></span><span class="quick-arrow">›</span></button>
   </section>
-  <section class="sections-area">
+  <!-- 
+	<section class="sections-area">
     <div class="section-heading"><h2>Hymn Sections</h2><button id="viewAllSections">View all <span>›</span></button></div>
     <div id="homeSections" class="section-cards"></div>
     <div id="sectionDots" class="section-dots"></div>
-  </section>
+  </section> 
+	-->
   <section id="browseArea" class="browse-area hidden">
     <div class="toolbar"><div><b id="resultTitle">All Hymns</b><small id="resultCount">Browse the hymn book</small></div><button id="sectionsBtn" class="softbtn">Sections</button></div>
     <div id="sectionChips" class="chips"></div><div id="results" class="results"></div>
   </section>
 </main>
 <section id="reader" class="reader hidden">
-  <div class="reader-top"><button id="backBtn" class="softbtn">← Back</button><div class="reader-actions"><button id="smaller" class="softbtn">A−</button><button id="larger" class="softbtn">A+</button><button id="saveFav" class="softbtn">♡ Save</button><button id="shareSong" class="softbtn">↗ Share</button></div></div>
+  <div class="reader-top">
+	  <button id="backBtn" class="softbtn">← Back</button>
+	  <!--<div class="reader-actions"> -->
+		  <button id="smaller" class="softbtn">A−</button>
+		  <button id="larger" class="softbtn">A+</button>
+		  <button id="saveFav" class="softbtn">♡ Save</button>
+		  <button id="shareSong" class="softbtn">↗ Share</button>
+	  <!--</div>-->
+  </div>
   <h2 class="reader-title" id="readerTitle"></h2><div class="page-label" id="pageLabel"></div><pre id="pageText"></pre>
   <div class="reader-bottom"><button id="prevPage" class="softbtn">← Previous hymn</button><button id="nextPage" class="primarybtn">Next hymn →</button></div>
 </section>
