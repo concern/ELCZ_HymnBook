@@ -9,7 +9,8 @@
 .hero-brand-row img {
     width: 100%;
     max-width: 1400px;
-    height: auto;
+    height: 300px;
+    object-fit: contain;
     display: block;
     margin: 0 auto;
 }
