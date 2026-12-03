@@ -6,9 +6,15 @@
 .home-view{max-width:1100px;margin:0 auto}.brand-hero{height:488px;overflow:hidden;position:relative;background:linear-gradient(180deg,#fff 0%,#fff 50%,#f7efff 75%,#e8d1fa 100%);padding:42px 5% 0}
 .brand-hero:before,.brand-hero:after{content:"";position:absolute;left:-8%;right:-8%;height:135px;bottom:85px;border-radius:50% 50% 0 0/65% 65% 0 0;background:#e9d5fa;opacity:.68;transform:rotate(-5deg)}
 .brand-hero:after{bottom:48px;background:#dcbaf4;opacity:.42;transform:rotate(5deg)}
-.hero-brand-row{height:205px;display:flex;align-items:center;justify-content:center;gap:24px;position:relative;z-index:2}
+.hero-brand-row img {
+    width: 100%;
+    max-width: 1400px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
 .church-mark{width:155px;max-width:24%;color:#75249A;flex:none}.church-mark svg{display:block;width:100%;height:auto}
-.hero-divider{width:2px;height:160px;background:#9b8ca7;opacity:.8;flex:none}
+.hero-divider{width:2px;height:200px;background:#9b8ca7;opacity:.8;flex:none}
 .hero-wordmark h1{font-size:clamp(30px,5.3vw,66px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-2.4px;background:linear-gradient(90deg,#9229b5,#210d42);background-clip:text;-webkit-background-clip:text;color:transparent;white-space:nowrap}
 .hero-wordmark p{margin:0;color:#56545d;font-size:clamp(16px,2.7vw,34px);line-height:1.25;font-weight:500}
 .open-bible{position:absolute;z-index:3;bottom:0;left:4%;right:4%;height:205px;display:flex;align-items:flex-end;justify-content:center}.open-bible-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 8px #6a4c3626)}
